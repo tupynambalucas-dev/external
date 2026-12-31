@@ -1,68 +1,62 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T17:02:04.578Z",
+  "generated_at": "2026-12-31T17:47:20.385Z",
   "entries": {
-    "wsl-docs": {
-      "path": "microsoft/wsl/docs/WSL",
-      "url": "https://github.com/MicrosoftDocs/WSL.git",
-      "license": "CC-BY-4.0",
-      "branch": "main",
-      "commit": "f44fcd3a5456937ac8796e1091e22e2608c9f901",
-      "commit_date": "2026-12-21"
-    },
-    "wsl-src": {
-      "path": "microsoft/wsl/src/WSL",
-      "url": "https://github.com/microsoft/WSL.git",
-      "license": "MIT",
-      "branch": "master",
-      "commit": "0629695b0169b6148a5c7213688db8305aadbc83",
-      "commit_date": "2026-12-24"
-    },
-    "wslg-src": {
-      "path": "microsoft/wsl/src/wslg",
-      "url": "https://github.com/microsoft/wslg.git",
+    "mani": {
+      "path": "mirrors/mani",
+      "url": "https://github.com/alajmo/mani.git",
       "license": "MIT",
       "branch": "main",
-      "commit": "6942bb534b537302a7a22617261d9274db3cfa37",
-      "commit_date": "2026-06-24"
+      "commit": "e5b2ef758cdf8c33ad17811495715aca456362e4",
+      "commit_date": "2026-12-29"
     },
-    "wsl2-kernel": {
-      "path": "microsoft/wsl/src/WSL2-Linux-Kernel",
-      "url": "https://github.com/microsoft/WSL2-Linux-Kernel.git",
-      "license": "GPL-2.0-only",
-      "branch": "linux-msft-wsl-6.18.y",
-      "commit": "973583ffa754d182305783311dfd0635c68f53a5",
-      "commit_date": "2026-12-18"
-    },
-    "terminal-docs": {
-      "path": "microsoft/terminal/docs/terminal",
-      "url": "https://github.com/MicrosoftDocs/terminal.git",
-      "license": "CC-BY-4.0",
-      "branch": "main",
-      "commit": "886e4d1083adcf5d0ea6bd80a33d499a87b01da0",
-      "commit_date": "2026-11-30"
-    },
-    "terminal-src": {
-      "path": "microsoft/terminal/src/terminal",
+    "terminal": {
+      "path": "mirrors/terminal",
       "url": "https://github.com/microsoft/terminal.git",
       "license": "MIT",
       "branch": "main",
       "commit": "e2635eb897ef276eb5f36dd546c6c7a867fe898c",
       "commit_date": "2026-12-29"
     },
-    "mani": {
-      "path": "tools/mani/main",
-      "url": "https://github.com/alajmo/mani.git",
+    "terminal-docs": {
+      "path": "mirrors/terminal-docs",
+      "url": "https://github.com/MicrosoftDocs/terminal.git",
+      "license": "CC-BY-4.0",
+      "branch": "main",
+      "commit": "886e4d1083adcf5d0ea6bd80a33d499a87b01da0",
+      "commit_date": "2026-11-30"
+    },
+    "wsl": {
+      "path": "mirrors/wsl",
+      "url": "https://github.com/microsoft/WSL.git",
+      "license": "MIT",
+      "branch": "master",
+      "commit": "0629695b0169b6148a5c7213688db8305aadbc83",
+      "commit_date": "2026-12-24"
+    },
+    "wsl-docs": {
+      "path": "mirrors/wsl-docs",
+      "url": "https://github.com/MicrosoftDocs/WSL.git",
+      "license": "CC-BY-4.0",
+      "branch": "main",
+      "commit": "f44fcd3a5456937ac8796e1091e22e2608c9f901",
+      "commit_date": "2026-12-21"
+    },
+    "wsl2-linux-kernel": {
+      "path": "mirrors/wsl2-linux-kernel",
+      "url": "https://github.com/microsoft/WSL2-Linux-Kernel.git",
+      "license": "GPL-2.0-only",
+      "branch": "linux-msft-wsl-6.18.y",
+      "commit": "973583ffa754d182305783311dfd0635c68f53a5",
+      "commit_date": "2026-12-18"
+    },
+    "wslg": {
+      "path": "mirrors/wslg",
+      "url": "https://github.com/microsoft/wslg.git",
       "license": "MIT",
       "branch": "main",
-      "commit": "e5b2ef758cdf8c33ad17811495715aca456362e4",
-      "commit_date": "2026-12-29",
-      "worktree": {
-        "path": "tools/mani/v0.36.0",
-        "ref": "v0.36.0",
-        "commit": "1d6a1dd122d8111ea085e9391fa88b7d48691407",
-        "commit_date": "2026-12-18"
-      }
+      "commit": "6942bb534b537302a7a22617261d9274db3cfa37",
+      "commit_date": "2026-06-24"
     }
   }
 }

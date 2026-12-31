@@ -43,6 +43,8 @@ targets:
     tags: [foundation]
   org:
     tags: [org]
+  workstation:
+    tags: [workstation]
   tools:
     tags: [tools]
   wsl:
@@ -55,58 +57,54 @@ targets:
     tags: [src]
 
 projects:
-  # --- MICROSOFT WSL & TERMINAL (consumed by foundation) ---
-  wsl-docs:
-    path: microsoft/wsl/docs/WSL
-    url: https://github.com/MicrosoftDocs/WSL.git
+  mani:
+    path: mirrors/mani
+    url: https://github.com/alajmo/mani.git
     clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
-    desc: Official Microsoft Learn Markdown source for Windows Subsystem for Linux.
-    tags: [external, foundation, wsl, docs]
+    desc: Official alajmo/mani multi-repository CLI source (default branch).
+    tags: [external, org, tools, src]
 
-  wsl-src:
-    path: microsoft/wsl/src/WSL
-    url: https://github.com/microsoft/WSL.git
-    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
-    desc: Official Microsoft WSL open-source runtime, init, and DistributionInfo catalog.
-    tags: [external, foundation, wsl, src]
-
-  wslg-src:
-    path: microsoft/wsl/src/wslg
-    url: https://github.com/microsoft/wslg.git
-    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
-    desc: Official Microsoft WSLg Wayland/X11 GUI integration source.
-    tags: [external, foundation, wsl, src]
-
-  wsl2-kernel:
-    path: microsoft/wsl/src/WSL2-Linux-Kernel
-    url: https://github.com/microsoft/WSL2-Linux-Kernel.git
-    clone: git clone --depth 1 --single-branch --filter=blob:none --sparse $MANI_PROJECT_URL $MANI_PROJECT_PATH
-    desc: Official Microsoft WSL2 Linux Kernel (sparse checkout of Microsoft/ and Documentation/).
-    tags: [external, foundation, wsl, src, sparse]
-
-  terminal-docs:
-    path: microsoft/terminal/docs/terminal
-    url: https://github.com/MicrosoftDocs/terminal.git
-    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
-    desc: Official Microsoft Learn Markdown source for Windows Terminal.
-    tags: [external, foundation, terminal, docs]
-
-  terminal-src:
-    path: microsoft/terminal/src/terminal
+  terminal:
+    path: mirrors/terminal
     url: https://github.com/microsoft/terminal.git
     clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
     desc: Official Microsoft Windows Terminal source and JSON fragment extension specs.
-    tags: [external, foundation, terminal, src]
+    tags: [external, foundation, workstation, terminal, src]
 
-  # --- DEVELOPER TOOLING (consumed by org, agent-mesh, foundation) ---
-  mani:
-    path: tools/mani/main
-    url: https://github.com/alajmo/mani.git
-    desc: Official alajmo/mani multi-repository CLI source (main + pinned v0.36.0 worktree).
-    tags: [external, org, tools, src]
-    worktrees:
-      - path: ../v0.36.0
-        branch: v0.36.0
+  terminal-docs:
+    path: mirrors/terminal-docs
+    url: https://github.com/MicrosoftDocs/terminal.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft Learn Markdown source for Windows Terminal.
+    tags: [external, foundation, workstation, terminal, docs]
+
+  wsl:
+    path: mirrors/wsl
+    url: https://github.com/microsoft/WSL.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft WSL open-source runtime, init, and DistributionInfo catalog.
+    tags: [external, foundation, workstation, wsl, src]
+
+  wsl-docs:
+    path: mirrors/wsl-docs
+    url: https://github.com/MicrosoftDocs/WSL.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft Learn Markdown source for Windows Subsystem for Linux.
+    tags: [external, foundation, workstation, wsl, docs]
+
+  wsl2-linux-kernel:
+    path: mirrors/wsl2-linux-kernel
+    url: https://github.com/microsoft/WSL2-Linux-Kernel.git
+    clone: git clone --depth 1 --single-branch --filter=blob:none --sparse $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft WSL2 Linux Kernel (sparse checkout of Microsoft/ and Documentation/).
+    tags: [external, foundation, workstation, wsl, src, sparse]
+
+  wslg:
+    path: mirrors/wslg
+    url: https://github.com/microsoft/wslg.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft WSLg Wayland/X11 GUI integration source.
+    tags: [external, foundation, workstation, wsl, src]
 
 tasks:
   setup:
@@ -118,7 +116,7 @@ tasks:
       const { execFileSync } = require('child_process');
       const path = require('path');
       execFileSync('git', ['remote', 'set-url', '--push', 'origin', 'DISABLED'], { stdio: 'inherit' });
-      if (path.basename(process.cwd()) === 'WSL2-Linux-Kernel') {
+      if (path.basename(process.cwd()) === 'wsl2-linux-kernel') {
         execFileSync('git', ['sparse-checkout', 'set', 'Microsoft', 'Documentation'], { stdio: 'inherit' });
       }
 

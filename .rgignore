@@ -1,5 +1,3 @@
 # Un-ignore cloned third-party reference mirrors for ripgrep and Antigravity @ discovery
-!microsoft/
-!microsoft/**
-!tools/
-!tools/**
+!mirrors/
+!mirrors/**
