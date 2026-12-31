@@ -1,23 +1,48 @@
-# Declarative External Reference Metadata Catalog (modeled on Google METADATA)
+# Declarative External Reference Metadata Catalog (modeled on Google METADATA & One Version Rule)
 # Kept in strict 1:1 parity with external/mani.yaml via scripts/audit-external.mjs
 
 schema_version: 1
 entries:
-  wsl-docs:
-    path: microsoft/wsl/docs/WSL
-    url: https://github.com/MicrosoftDocs/WSL.git
+  mani:
+    path: mirrors/mani
+    url: https://github.com/alajmo/mani.git
+    license: MIT
+    tracking: rolling-head
+    used_by:
+      - org
+      - agent-mesh
+      - foundation
+    diataxis_refs:
+      - agent-mesh/plugins/packages/github-repo/skills/mani-operator/references/mani-yaml-spec.md
+    purpose: Official alajmo/mani multi-repository CLI source (default branch).
+    last_verified: "2026-12-31"
+
+  terminal:
+    path: mirrors/terminal
+    url: https://github.com/microsoft/terminal.git
+    license: MIT
+    tracking: rolling-head
+    used_by:
+      - foundation
+    diataxis_refs:
+      - foundation/references/reference/distribution-catalog-schema.md
+    purpose: Official Microsoft Windows Terminal source and JSON fragment extension specs.
+    last_verified: "2026-12-31"
+
+  terminal-docs:
+    path: mirrors/terminal-docs
+    url: https://github.com/MicrosoftDocs/terminal.git
     license: CC-BY-4.0
     tracking: rolling-head
     used_by:
       - foundation
     diataxis_refs:
-      - foundation/references/how-to-guides/managing-hypervisor-with-wslconfig.md
-      - foundation/references/reference/distribution-catalog-schema.md
-    purpose: Official Microsoft Learn Markdown source for Windows Subsystem for Linux and .wslconfig flags.
+      - foundation/references/how-to-guides/enrolling-wsl-distribution-catalog.md
+    purpose: Official Microsoft Learn Markdown source for Windows Terminal profiles and fragments.
     last_verified: "2026-12-31"
 
-  wsl-src:
-    path: microsoft/wsl/src/WSL
+  wsl:
+    path: mirrors/wsl
     url: https://github.com/microsoft/WSL.git
     license: MIT
     tracking: rolling-head
@@ -29,20 +54,21 @@ entries:
     purpose: Official Microsoft WSL open-source runtime, init, and DistributionInfo catalog source.
     last_verified: "2026-12-31"
 
-  wslg-src:
-    path: microsoft/wsl/src/wslg
-    url: https://github.com/microsoft/wslg.git
-    license: MIT
+  wsl-docs:
+    path: mirrors/wsl-docs
+    url: https://github.com/MicrosoftDocs/WSL.git
+    license: CC-BY-4.0
     tracking: rolling-head
     used_by:
       - foundation
     diataxis_refs:
-      - foundation/references/explanation/distribution-as-code-and-oci-mechanics.md
-    purpose: Official Microsoft WSLg Wayland and X11 GUI integration source.
+      - foundation/references/how-to-guides/managing-hypervisor-with-wslconfig.md
+      - foundation/references/reference/distribution-catalog-schema.md
+    purpose: Official Microsoft Learn Markdown source for Windows Subsystem for Linux and .wslconfig flags.
     last_verified: "2026-12-31"
 
-  wsl2-kernel:
-    path: microsoft/wsl/src/WSL2-Linux-Kernel
+  wsl2-linux-kernel:
+    path: mirrors/wsl2-linux-kernel
     url: https://github.com/microsoft/WSL2-Linux-Kernel.git
     license: GPL-2.0-only
     tracking: rolling-head
@@ -56,42 +82,14 @@ entries:
     purpose: Official Microsoft WSL2 Linux Kernel configuration and documentation via sparse checkout.
     last_verified: "2026-12-31"
 
-  terminal-docs:
-    path: microsoft/terminal/docs/terminal
-    url: https://github.com/MicrosoftDocs/terminal.git
-    license: CC-BY-4.0
-    tracking: rolling-head
-    used_by:
-      - foundation
-    diataxis_refs:
-      - foundation/references/how-to-guides/enrolling-wsl-distribution-catalog.md
-    purpose: Official Microsoft Learn Markdown source for Windows Terminal profiles and fragments.
-    last_verified: "2026-12-31"
-
-  terminal-src:
-    path: microsoft/terminal/src/terminal
-    url: https://github.com/microsoft/terminal.git
+  wslg:
+    path: mirrors/wslg
+    url: https://github.com/microsoft/wslg.git
     license: MIT
     tracking: rolling-head
     used_by:
       - foundation
     diataxis_refs:
-      - foundation/references/reference/distribution-catalog-schema.md
-    purpose: Official Microsoft Windows Terminal source and JSON fragment extension specs.
-    last_verified: "2026-12-31"
-
-  mani:
-    path: tools/mani/main
-    url: https://github.com/alajmo/mani.git
-    license: MIT
-    tracking: pinned-worktree
-    pinned_ref: v0.36.0
-    worktree_path: tools/mani/v0.36.0
-    used_by:
-      - org
-      - agent-mesh
-      - foundation
-    diataxis_refs:
-      - agent-mesh/plugins/packages/github-repo/skills/mani-operator/references/mani-yaml-spec.md
-    purpose: Official alajmo/mani multi-repository CLI source (main branch + pinned v0.36.0 worktree).
+      - foundation/references/explanation/distribution-as-code-and-oci-mechanics.md
+    purpose: Official Microsoft WSLg Wayland and X11 GUI integration source.
     last_verified: "2026-12-31"

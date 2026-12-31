@@ -152,11 +152,14 @@ function main() {
         errors.push(`Cloned mirror '${key}' (${entry.path}) does not enforce pushurl=DISABLED (got '${pushUrl}'). Run: mani run setup`);
       }
 
+      if (!entry.path || !entry.path.startsWith('mirrors/')) {
+        errors.push(`catalog.yaml entry '${key}' path must live under 'mirrors/' (got '${entry.path}')`);
+      }
       if (writeLock) {
         const sha = run('git', ['rev-parse', 'HEAD'], repoDir);
         const branch = run('git', ['rev-parse', '--abbrev-ref', 'HEAD'], repoDir);
         const commitDate = run('git', ['log', '-1', '--format=%cs'], repoDir);
-        const record = {
+        lockEntries[key] = {
           path: entry.path,
           url: entry.url,
           license: entry.license,
@@ -164,18 +167,6 @@ function main() {
           commit: sha,
           commit_date: commitDate,
         };
-        if (entry.worktree_path) {
-          const wtDir = path.join(ROOT, entry.worktree_path);
-          if (fs.existsSync(path.join(wtDir, '.git'))) {
-            record.worktree = {
-              path: entry.worktree_path,
-              ref: entry.pinned_ref || path.basename(entry.worktree_path),
-              commit: run('git', ['rev-parse', 'HEAD'], wtDir),
-              commit_date: run('git', ['log', '-1', '--format=%cs'], wtDir),
-            };
-          }
-        }
-        lockEntries[key] = record;
       }
     }
   }
