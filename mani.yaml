@@ -1,0 +1,144 @@
+# Manifest specification: https://manicli.com
+# Centralized Read-Only External Reference Mirrors (tupynambalucas-dev/external)
+
+sync_gitignore: false
+sync_remotes: false
+auto_discovery: false
+
+specs:
+  default:
+    output: stream
+    parallel: false
+    ignore_errors: false
+    ignore_non_existing: true
+
+  parallel-stream:
+    output: stream
+    parallel: true
+    forks: 4
+    ignore_errors: false
+    ignore_non_existing: true
+
+  parallel-table:
+    output: table
+    parallel: true
+    forks: 4
+    ignore_errors: false
+    ignore_non_existing: true
+    omit_empty_rows: false
+
+themes:
+  enterprise:
+    table:
+      border:
+        around: true
+        columns: true
+        header: true
+        rows: true
+
+targets:
+  all:
+    all: true
+  foundation:
+    tags: [foundation]
+  org:
+    tags: [org]
+  tools:
+    tags: [tools]
+  wsl:
+    tags: [wsl]
+  terminal:
+    tags: [terminal]
+  docs:
+    tags: [docs]
+  src:
+    tags: [src]
+
+projects:
+  # --- MICROSOFT WSL & TERMINAL (consumed by foundation) ---
+  wsl-docs:
+    path: microsoft/wsl/docs/WSL
+    url: https://github.com/MicrosoftDocs/WSL.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft Learn Markdown source for Windows Subsystem for Linux.
+    tags: [external, foundation, wsl, docs]
+
+  wsl-src:
+    path: microsoft/wsl/src/WSL
+    url: https://github.com/microsoft/WSL.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft WSL open-source runtime, init, and DistributionInfo catalog.
+    tags: [external, foundation, wsl, src]
+
+  wslg-src:
+    path: microsoft/wsl/src/wslg
+    url: https://github.com/microsoft/wslg.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft WSLg Wayland/X11 GUI integration source.
+    tags: [external, foundation, wsl, src]
+
+  wsl2-kernel:
+    path: microsoft/wsl/src/WSL2-Linux-Kernel
+    url: https://github.com/microsoft/WSL2-Linux-Kernel.git
+    clone: git clone --depth 1 --single-branch --filter=blob:none --sparse $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft WSL2 Linux Kernel (sparse checkout of Microsoft/ and Documentation/).
+    tags: [external, foundation, wsl, src, sparse]
+
+  terminal-docs:
+    path: microsoft/terminal/docs/terminal
+    url: https://github.com/MicrosoftDocs/terminal.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft Learn Markdown source for Windows Terminal.
+    tags: [external, foundation, terminal, docs]
+
+  terminal-src:
+    path: microsoft/terminal/src/terminal
+    url: https://github.com/microsoft/terminal.git
+    clone: git clone --depth 1 --single-branch $MANI_PROJECT_URL $MANI_PROJECT_PATH
+    desc: Official Microsoft Windows Terminal source and JSON fragment extension specs.
+    tags: [external, foundation, terminal, src]
+
+  # --- DEVELOPER TOOLING (consumed by org, agent-mesh, foundation) ---
+  mani:
+    path: tools/mani/main
+    url: https://github.com/alajmo/mani.git
+    desc: Official alajmo/mani multi-repository CLI source (main + pinned v0.36.0 worktree).
+    tags: [external, org, tools, src]
+    worktrees:
+      - path: ../v0.36.0
+        branch: v0.36.0
+
+tasks:
+  setup:
+    desc: Enforce pushurl=DISABLED and sparse-checkout rules on cloned external mirrors
+    target: all
+    spec: parallel-stream
+    shell: node
+    cmd: |
+      const { execFileSync } = require('child_process');
+      const path = require('path');
+      execFileSync('git', ['remote', 'set-url', '--push', 'origin', 'DISABLED'], { stdio: 'inherit' });
+      if (path.basename(process.cwd()) === 'WSL2-Linux-Kernel') {
+        execFileSync('git', ['sparse-checkout', 'set', 'Microsoft', 'Documentation'], { stdio: 'inherit' });
+      }
+
+  update:
+    desc: Shallow-fetch and hard-reset existing read-only external mirrors to latest origin HEAD
+    target: all
+    spec: parallel-stream
+    shell: node
+    cmd: |
+      const { execFileSync } = require('child_process');
+      execFileSync('git', ['fetch', '--depth', '1', 'origin'], { stdio: 'inherit' });
+      execFileSync('git', ['reset', '--hard', 'FETCH_HEAD'], { stdio: 'inherit' });
+
+  overview:
+    desc: Display read-only overview table (branch and latest commit) for cloned external mirrors
+    target: all
+    spec: parallel-table
+    theme: enterprise
+    commands:
+      - name: Branch
+        cmd: git rev-parse --abbrev-ref HEAD
+      - name: Last Commit
+        cmd: git log -1 --format="%h %cs %s"

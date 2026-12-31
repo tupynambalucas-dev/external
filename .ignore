@@ -1,0 +1,5 @@
+# Un-ignore cloned third-party reference mirrors for ripgrep and IDE @ mentions
+!microsoft/
+!microsoft/**
+!tools/
+!tools/**
